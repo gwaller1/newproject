@@ -224,7 +224,7 @@ function MemberDetail({ member, onClose }: { member: Member; onClose: () => void
           {ini}
         </div>
         <div style={{ flex: 1, minWidth: 0 }}>
-          <h3 style={{ margin: "0 0 4px", fontSize: "var(--text-xl)", fontWeight: "var(--fw-bold)", color: "rgb(var(--text))" }}>
+          <h3 style={{ margin: "0 0 2px", fontSize: "var(--text-xl)", fontWeight: "var(--fw-bold)", color: "rgb(var(--text))" }}>
             {member.firstName} {member.lastName}
             {years !== null && (
               <span style={{ fontSize: "var(--text-sm)", fontWeight: "var(--fw-regular)", color: "rgb(var(--muted))", marginLeft: "8px" }}>
@@ -232,13 +232,13 @@ function MemberDetail({ member, onClose }: { member: Member; onClose: () => void
               </span>
             )}
           </h3>
-          <p style={{ margin: 0, fontSize: "var(--text-sm)", color: "rgb(var(--muted))" }}>{member.email}</p>
-          {member.phone && <p style={{ margin: "2px 0 0", fontSize: "var(--text-sm)", color: "rgb(var(--muted))" }}>{member.phone}</p>}
-        </div>
-        <div style={{ display: "flex", gap: "6px", flexWrap: "wrap", justifyContent: "flex-end" }}>
-          <MemberTierBadge tier={member.tier} />
-          <MemberStatusBadge status={member.status} />
-          <MemberRoleBadge role={member.role} />
+          <p style={{ margin: "0 0 8px", fontSize: "var(--text-sm)", color: "rgb(var(--muted))" }}>{member.email}</p>
+          {member.phone && <p style={{ margin: "0 0 8px", fontSize: "var(--text-sm)", color: "rgb(var(--muted))" }}>{member.phone}</p>}
+          <div style={{ display: "flex", gap: "6px", flexWrap: "wrap" }}>
+            <MemberTierBadge tier={member.tier} />
+            <MemberStatusBadge status={member.status} />
+            <MemberRoleBadge role={member.role} />
+          </div>
         </div>
       </div>
 

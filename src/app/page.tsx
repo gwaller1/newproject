@@ -127,9 +127,14 @@ function AdminView({ notices, onNoticesChange, documents, onDocumentsChange, cur
     >
       <Container>
         {/* Tab bar */}
-        <div style={{
+        <div className="tab-scroll" style={{
           display: "flex", gap: "4px", marginBottom: "28px",
           borderBottom: "1px solid rgb(var(--divider) / var(--divider-opacity))",
+          overflowX: "auto", overflowY: "visible",
+          WebkitOverflowScrolling: "touch",
+          scrollbarWidth: "none",
+          msOverflowStyle: "none",
+          flexShrink: 0,
         }}>
           {ADMIN_SECTIONS.map(({ id, label, icon }) => {
             const overdueCount = id === "payments"
@@ -140,7 +145,7 @@ function AdminView({ notices, onNoticesChange, documents, onDocumentsChange, cur
                 display: "flex", alignItems: "center", gap: "7px",
                 padding: "10px 16px", borderRadius: "8px 8px 0 0",
                 border: "none", cursor: "pointer", fontFamily: "inherit",
-                fontSize: "var(--text-sm)",
+                fontSize: "var(--text-sm)", flexShrink: 0, whiteSpace: "nowrap",
                 fontWeight: section === id ? "var(--fw-semibold)" : "var(--fw-medium)",
                 background: "transparent",
                 color: section === id ? "rgb(var(--brand-primary))" : "rgb(var(--muted))",
