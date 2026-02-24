@@ -4,7 +4,7 @@ import { AuthProvider } from "@/components/auth/AuthContext";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title:       "An Club Mór",
+  title:       "Club Manager",
   description: "Club management platform",
 };
 
