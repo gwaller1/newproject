@@ -1,26 +1,290 @@
+/* src/app/globals.css */
 @import "tailwindcss";
 
+/* =========================================================
+   BRAND TOKENS (RGB triplets only)
+   All colours must be white/black or reference brand tokens
+   ========================================================= */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* -------------------------
+     Brand palette
+     ------------------------- */
+  --brand-light: 208 225 229;
+  --brand-white: 255 255 255;
+  --brand-black: 0 0 0;
+  --brand-dark: 16 37 52;
+
+  --brand-primary: 36 72 119;
+  --brand-secondary: 70 121 161;
+  --brand-info: 106 159 200;
+
+  --brand-accent1: 225 75 150;
+  --brand-accent2: 98 104 157;
+  --brand-accent3: 154 175 197;
+
+  --brand-success: 43 171 102;
+  --brand-warning: 229 205 41;
+  --brand-danger: 244 29 22;
+
+  /* =======================================================
+     SEMANTIC TOKENS
+     ======================================================= */
+
+  --bg: var(--brand-light);
+  --surface: var(--brand-white);
+  --surface-2: var(--brand-white);
+
+  --text: var(--brand-dark);
+  --muted: var(--brand-accent2);
+
+  --border: var(--brand-dark);
+  --divider: var(--brand-dark);
+  --divider-opacity: 0.18;
+
+  --accent: var(--brand-primary);
+  --link: var(--brand-info);
+
+  --success: var(--brand-success);
+  --warning: var(--brand-warning);
+  --danger: var(--brand-danger);
+
+  /* =======================================================
+     SHADOW TOKENS
+     ======================================================= */
+
+  --shadow-rgb: var(--brand-dark);
+  --shadow-opacity: 0.12;
+  --shadow: 0 12px 40px rgba(var(--shadow-rgb), var(--shadow-opacity));
+
+  /* =======================================================
+     LAYOUT + TYPOGRAPHY
+     ======================================================= */
+
+  --radius: 20px;
+  --radius-sm: 16px;
+
+  --container-max: 960px;
+  --container-pad: 24px;
+
+  --font-primary: system-ui;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+
+  --lh-tight: 1.15;
+  --lh-snug: 1.3;
+  --lh-normal: 1.5;
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  /* =======================================================
+     CARD TOKENS
+     ======================================================= */
+
+  --card-radius: 36px;
+  --card-shadow: var(--shadow);
+
+  --card-border: var(--brand-dark);
+  --card-border-opacity: 0.06;
+
+  --card-highlight-rgb: var(--brand-white);
+  --card-highlight-opacity: 0.45;
+  --card-highlight-top: 1;
+  --card-highlight-mid: 0.30;
+
+  --card-innerline-rgb: var(--brand-white);
+  --card-innerline-opacity: 0.55;
+
+  --card-hover-lift: -2px;
+
+  --card-pad-sm: 20px;
+  --card-pad-md: 32px;
+  --card-pad-lg: 40px;
+
+  /* =======================================================
+     SIMPLE TABLE TOKENS
+     ======================================================= */
+
+  --table-divider: var(--divider);
+  --table-divider-opacity: var(--divider-opacity);
+
+  --table-row-py: 18px;
+  --table-row-px: 0px;
+  --table-row-gap: 18px;
+
+  --table-text: var(--text);
+  --table-text-opacity: 1;
+
+  --table-value: var(--text);
+  --table-value-opacity: 1;
+
+  --table-muted: var(--muted);
+  --table-muted-opacity: 1;
+
+  --table-row-hover: var(--brand-light);
+  --table-row-hover-opacity: 0.6;
+
+  --table-dot: var(--brand-primary);
+  --table-dot-opacity: 1;
+
+  /* =======================================================
+     SIMPLE LINE GRAPH TOKENS
+     ======================================================= */
+
+  --chart-height: 220px;
+  --chart-pad-x: 12px;
+  --chart-pad-y: 14px;
+
+  --chart-axis: var(--brand-dark);
+  --chart-axis-opacity: 0.25;
+
+  --chart-grid: var(--brand-dark);
+  --chart-grid-opacity: 0.08;
+
+  --chart-line: var(--brand-primary);
+  --chart-line-opacity: 1;
+
+  --chart-fill: var(--brand-primary);
+  --chart-fill-opacity: 0.12;
+
+  --chart-point: var(--brand-primary);
+  --chart-point-opacity: 1;
+
+  --chart-point-ring: var(--brand-white);
+  --chart-point-ring-opacity: 1;
+
+  --chart-text: var(--brand-dark);
+  --chart-text-opacity: 1;
+
+  --chart-muted: var(--brand-accent2);
+  --chart-muted-opacity: 1;
+
+  --chart-line-width: 3;
+  --chart-grid-width: 1;
+
+  /* =======================================================
+     CHART TOOLTIP TOKENS (Reusable across all charts)
+     ======================================================= */
+
+  --chart-cursor: var(--brand-dark);
+  --chart-cursor-opacity: 0.10;
+  --chart-cursor-width: 1;
+
+  --chart-tooltip-bg: var(--brand-white);
+  --chart-tooltip-text: var(--brand-dark);
+  --chart-tooltip-muted: var(--brand-accent2);
+
+  --chart-tooltip-border: var(--brand-dark);
+  --chart-tooltip-border-opacity: 0.10;
+
+  --chart-tooltip-shadow: var(--shadow);
+
+  --chart-tooltip-radius: var(--radius-sm);
+  --chart-tooltip-pad-x: 12px;
+  --chart-tooltip-pad-y: 10px;
+
+  --chart-tooltip-title-size: var(--text-sm);
+  --chart-tooltip-value-size: var(--text-lg);
+
+  --chart-tooltip-gap: 4px;
+
+  /* =======================================================
+     OTHER COMPONENT TOKENS
+     ======================================================= */
+
+  --row-hover: var(--brand-light);
+  --row-hover-opacity: 0.55;
+
+  --chip-bg: var(--brand-primary);
+  --chip-bg-opacity: 0.14;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/* =========================================================
+   GLOBAL BASE STYLES
+   ========================================================= */
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  font-family: var(--font-primary), system-ui, sans-serif;
+  font-size: 16px;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  background: rgb(var(--bg));
+  color: rgb(var(--text));
+  font-size: var(--text-base);
+  line-height: var(--lh-normal);
+  font-weight: var(--fw-regular);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1 {
+  font-size: var(--text-3xl);
+  line-height: var(--lh-tight);
+  font-weight: var(--fw-bold);
+}
+h2 {
+  font-size: var(--text-2xl);
+  line-height: var(--lh-snug);
+  font-weight: var(--fw-semibold);
+}
+h3 {
+  font-size: var(--text-xl);
+  line-height: var(--lh-snug);
+  font-weight: var(--fw-semibold);
+}
+
+a {
+  color: rgb(var(--link));
+}
+
+/* =========================================================
+   UTILITIES
+   ========================================================= */
+
+@layer utilities {
+  .card-hover {
+    will-change: translate;
+  }
+  .card-hover:hover,
+  .card-hover:focus-within {
+    translate: 0 var(--card-hover-lift);
+  }
+
+  .table-row-hover {
+    will-change: background-color;
+  }
+  .table-row-hover:hover {
+    background: rgb(var(--table-row-hover) / var(--table-row-hover-opacity));
+  }
+
+  /* SimpleLineGraph: show point value only on hover/focus */
+  .slg-point .slg-point-value {
+    opacity: 0;
+    transition: opacity 120ms ease-out;
+  }
+  .slg-point:hover .slg-point-value,
+  .slg-point:focus-within .slg-point-value {
+    opacity: 1;
+  }
+}
+
+
+/* =========================================================
+   ACCESSIBILITY
+   ========================================================= */
+
+:focus-visible {
+  outline: 2px solid rgb(var(--accent));
+  outline-offset: 2px;
 }

@@ -1,37 +1,22 @@
+/* src/app/layout.tsx */
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { AuthProvider } from "@/components/auth/AuthContext";
 import "./globals.css";
-import { ServiceWorkerRegister } from "@/components/ServiceWorkerRegister";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
 
 export const metadata: Metadata = {
-  title: "newproject test pwa",
-  description: "Learning PWA + CSS tokens + Neon",
-  manifest: "/manifest.webmanifest",
-  themeColor: "#0b0f19",
+  title:       "An Club Mór",
+  description: "Club management platform",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        <ServiceWorkerRegister />
-        {children}
+      <body>
+        {/* AuthProvider wraps everything — all pages including /login can now
+            call useAuth(). AuthGuard on protected pages handles redirects. */}
+        <AuthProvider>
+          {children}
+        </AuthProvider>
       </body>
     </html>
   );
